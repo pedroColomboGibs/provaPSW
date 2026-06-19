@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Validação</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+<%
+var cssErro = { nome:"", cpf:"", valorCompra:"" };
+var msgErro = { nome:"", cpf:"", valorCompra:"" };
+
+if (listaErros) {
+    listaErros.errors.forEach(function(erro){
+        if (erro.path == "nome"){
+            cssErro.nome = "erro";
+            msgErro.nome = erro.msg;
+        }
+
+        if (erro.path == "cpf"){
+            cssErro.cpf = "erro";
+            msgErro.cpf = erro.msg;
+        }
+
+        if (erro.path == "valorCompra"){
+            cssErro.valorCompra = "erro";
+            msgErro.valorCompra = erro.msg;
+        }
+    });
+}
+%>
+
+<form method="post" action="/index">
+
+    <label>Nome:</label>
+    <input type="text" name="nome"
+        value="<%= campos?.nome || '' %>"
+        class="<%= cssErro.nome %>">
+    <div><%= msgErro.nome %></div>
+
+    <br>
+
+
+    <label>CPF:</label>
+    <input type="text" name="cpf"
+        value="<%= campos?.cpf || '' %>"
+        class="<%= cssErro.cpf %>">
+    <div><%= msgErro.cpf %></div>
+
+    <br>
+
+
+    <label>Valor da Compra:</label>
+    <input type="text" name="valorCompra"
+        value="<%= campos?.valorCompra || '' %>"
+        class="<%= cssErro.valorCompra %>">
+    <div><%= msgErro.valorCompra %></div>
+
+    <br>
+
+    <button type="submit">Enviar</button>
+</form>
+
+<hr>
+
+<% if (resultado) { %>
+
+    <h2>Resultado</h2>
+    <p><strong>Nome:</strong> <%= resultado.nome %></p>
+    <p><strong>CPF:</strong> <%= resultado.cpf %></p>
+    <p><strong>Valor da Compra:</strong> R$ <%= resultado.valorCompra %></p>
+    <p><strong>Desconto:</strong> R$ <%= resultado.valorDesconto %></p>
+    <p><strong>Percentual:</strong> <%= resultado.percentualDesconto.toFixed(2) %>%</p>
+    <p><strong>Valor Final:</strong> R$ <%= resultado.valorFinal %></p>
+
+<% } else { %>
+
+    <h3>Nenhum resultado ainda</h3>
+
+<% } %>
+
+</body>
+</html>
